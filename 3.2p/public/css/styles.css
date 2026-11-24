@@ -1,0 +1,33 @@
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: #f4f7f6;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.hero-section {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card .card-image img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.card .card-content {
+  min-height: 140px;
+}
+
+.page-footer {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}

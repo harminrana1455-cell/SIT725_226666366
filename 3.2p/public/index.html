@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIT725 3.2P - Experiential Events</title>
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="teal darken-3">
+    <div class="nav-wrapper container">
+      <a href="#" class="brand-logo">
+        <i class="material-icons left">explore</i>EventHub 3.2P
+      </a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li><a href="#events-section">Events</a></li>
+        <li><a class="modal-trigger" href="#modal1">Host Inquiry</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container main-body">
+    <div class="row center-align hero-section">
+      <div class="col s12">
+        <h3 class="teal-text text-darken-3">Live Experiential Events &amp; Games</h3>
+        <p class="flow-text grey-text text-darken-1">
+          Interactive outdoor challenges, grid puzzles, and social strategy experiences.
+        </p>
+        <a class="waves-effect waves-light btn-large teal darken-2 modal-trigger" href="#modal1">
+          <i class="material-icons left">add_circle_outline</i>Register / Suggest Event
+        </a>
+      </div>
+    </div>
+
+    <!-- Dynamic Cards Container (Populated via GET /api/events) -->
+    <div class="row" id="card-section"></div>
+  </main>
+
+  <!-- Materialize Modal Structure -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <h4 class="teal-text text-darken-3">Register or Suggest an Event</h4>
+      <p>Fill in your details below to join an upcoming session or propose a game format.</p>
+      <div class="row">
+        <form class="col s12" id="eventForm">
+          <div class="row">
+            <div class="input-field col s6">
+              <input id="first_name" type="text" class="validate" required>
+              <label for="first_name">First Name</label>
+            </div>
+            <div class="input-field col s6">
+              <input id="last_name" type="text" class="validate" required>
+              <label for="last_name">Last Name</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s12">
+              <input id="email" type="email" class="validate" required>
+              <label for="email">Email Address</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s12">
+              <input id="event_idea" type="text" class="validate" required>
+              <label for="event_idea">Preferred Event or Game Concept</label>
+            </div>
+          </div>
+          <div class="row center-align">
+            <button class="waves-effect waves-light btn teal darken-2" type="submit" id="formSubmit">
+              Submit <i class="material-icons right">send</i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer teal darken-3">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 center-align">
+          <p class="grey-text text-lighten-4">SIT725 Applied Software Engineering — Task 3.2P (Materialize UI &amp; Express REST API)</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery & Materialize JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>

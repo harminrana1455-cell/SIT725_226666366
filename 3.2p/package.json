@@ -1,0 +1,12 @@
+{
+  "name": "sit725-3-2p",
+  "version": "1.0.0",
+  "description": "SIT725 Task 3.2P - Getting Graphical with Materialize & Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
