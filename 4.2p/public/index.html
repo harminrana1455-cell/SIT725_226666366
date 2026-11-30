@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub | Live Experiential Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="grey lighten-4">
+    <nav class="teal darken-3">
+        <div class="nav-wrapper container">
+            <a href="#" class="brand-logo">EventHub 4.2P</a>
+            <ul class="right">
+                <li><a class="waves-effect waves-light btn modal-trigger amber darken-3" href="#addEventModal">
+                    <i class="material-icons left">add</i>Add Event
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="margin-top: 30px;">
+        <h4 class="teal-text text-darken-3">Active Experiences</h4>
+        <div class="row" id="card-section"></div>
+    </main>
+
+    <!-- Modal Form to Add New Event -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <h5>Host a New Experience</h5>
+            <form id="eventForm">
+                <div class="input-field">
+                    <input id="title" type="text" required>
+                    <label for="title">Event Title</label>
+                </div>
+                <div class="input-field">
+                    <input id="category" type="text" required>
+                    <label for="category">Category (e.g., Outdoor Strategy)</label>
+                </div>
+                <div class="input-field">
+                    <input id="venue" type="text" required>
+                    <label for="venue">Venue</label>
+                </div>
+                <div class="input-field">
+                    <input id="maxPlayers" type="number" required>
+                    <label for="maxPlayers">Max Players</label>
+                </div>
+                <div class="input-field">
+                    <input id="image" type="url" placeholder="https://...">
+                    <label for="image" class="active">Image URL (optional)</label>
+                </div>
+                <div class="input-field">
+                    <textarea id="description" class="materialize-textarea" required></textarea>
+                    <label for="description">Description</label>
+                </div>
+                <button type="submit" class="btn teal darken-3 waves-effect waves-light">Save to Database</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
+</html>
