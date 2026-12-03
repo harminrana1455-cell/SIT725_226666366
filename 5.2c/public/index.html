@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIT725 5.2C - Books Catalogue</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+    h1 {
+      color: #0f766e;
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 10px;
+    }
+    .prompt-text {
+      margin: 16px 0 12px;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #0f766e;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #115e59;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+    li {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    li:hover {
+      background-color: #f0fdfa;
+      border-color: #0f766e;
+    }
+    #book-details {
+      display: none;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1px solid #0f766e;
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    #book-details p {
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+    .label {
+      font-weight: bold;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <h1>Books Catalogue developed by s226666366</h1>
+
+  <p class="prompt-text">Click the button below to get all books from the server:</p>
+  <button id="load-books-btn">Get all books</button>
+
+  <ul id="books-list"></ul>
+
+  <div id="book-details"></div>
+
+  <script>
+    const loadBooksBtn = document.getElementById('load-books-btn');
+    const booksList = document.getElementById('books-list');
+    const bookDetails = document.getElementById('book-details');
+
+    loadBooksBtn.addEventListener('click', async () => {
+      try {
+        const response = await fetch('/api/books');
+        const result = await response.json();
+        const books = result.data || result;
+
+        booksList.innerHTML = '';
+        bookDetails.style.display = 'none';
+        bookDetails.innerHTML = '';
+
+        books.forEach((book) => {
+          const li = document.createElement('li');
+          li.textContent = `${book.title} ${book.price} AUD`;
+
+          li.addEventListener('click', () => fetchBookDetails(book.id));
+          booksList.appendChild(li);
+        });
+      } catch (error) {
+        console.error('Error fetching books:', error);
+      }
+    });
+
+    async function fetchBookDetails(id) {
+      try {
+        const response = await fetch(`/api/books/${id}`);
+        const result = await response.json();
+        const book = result.data || result;
+
+        bookDetails.innerHTML = `
+          <p><span class="label">Title:</span> ${book.title}</p>
+          <p><span class="label">Author:</span> ${book.author}</p>
+          <p><span class="label">Year:</span> ${book.year}</p>
+          <p><span class="label">Genre:</span> ${book.genre}</p>
+          <p><span class="label">Summary:</span> ${book.summary}</p>
+          <p><span class="label">Price (AUD):</span> ${book.price}</p>
+        `;
+        bookDetails.style.display = 'block';
+      } catch (error) {
+        console.error('Error fetching book details:', error);
+      }
+    }
+  </script>
+</body>
+</html>
