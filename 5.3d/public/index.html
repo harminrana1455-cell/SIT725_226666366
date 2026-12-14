@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIT725 5.3D - Books Catalogue</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+
+    h1 {
+      color: #0f766e;
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 10px;
+    }
+
+    .prompt-text {
+      margin: 16px 0 12px;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #0f766e;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #115e59;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    li:hover {
+      background-color: #f0fdfa;
+      border-color: #0f766e;
+    }
+
+    #book-details {
+      display: none;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1px solid #0f766e;
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+
+    #book-details p {
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #111827;
+    }
+
+    #status-message {
+      margin-top: 15px;
+      color: #374151;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Books Catalogue</h1>
+  <p><strong>Developed by:</strong> s226666366</p>
+
+  <p class="prompt-text">
+    Click the button below to retrieve all books from the server:
+  </p>
+
+  <button id="load-books-btn">Get all books</button>
+
+  <p id="status-message" role="status"></p>
+  <ul id="books-list"></ul>
+  <div id="book-details"></div>
+
+  <script>
+    const loadBooksBtn = document.getElementById('load-books-btn');
+    const booksList = document.getElementById('books-list');
+    const bookDetails = document.getElementById('book-details');
+    const statusMessage = document.getElementById('status-message');
+
+    loadBooksBtn.addEventListener('click', loadBooks);
+
+    async function loadBooks() {
+      loadBooksBtn.disabled = true;
+      statusMessage.textContent = 'Loading books...';
+
+      booksList.replaceChildren();
+      bookDetails.style.display = 'none';
+      bookDetails.replaceChildren();
+
+      try {
+        const response = await fetch('/api/books');
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Unable to retrieve books');
+        }
+
+        const books = result.data || result;
+
+        books.forEach((book) => {
+          const li = document.createElement('li');
+          li.textContent = `${book.title} - ${book.price} AUD`;
+          li.addEventListener('click', () => fetchBookDetails(book.id));
+          booksList.appendChild(li);
+        });
+
+        statusMessage.textContent = `${books.length} books retrieved successfully.`;
+      } catch (error) {
+        statusMessage.textContent = error.message;
+      } finally {
+        loadBooksBtn.disabled = false;
+      }
+    }
+
+    async function fetchBookDetails(id) {
+      try {
+        const response = await fetch(`/api/books/${encodeURIComponent(id)}`);
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Unable to retrieve book details');
+        }
+
+        const book = result.data || result;
+
+        bookDetails.replaceChildren();
+
+        const fields = [
+          ['Title', book.title],
+          ['Author', book.author],
+          ['Year', book.year],
+          ['Genre', book.genre],
+          ['Summary', book.summary],
+          ['Price (AUD)', book.price]
+        ];
+
+        fields.forEach(([label, value]) => {
+          const paragraph = document.createElement('p');
+          const labelElement = document.createElement('span');
+
+          labelElement.className = 'label';
+          labelElement.textContent = `${label}: `;
+
+          paragraph.appendChild(labelElement);
+          paragraph.appendChild(document.createTextNode(String(value ?? '')));
+
+          bookDetails.appendChild(paragraph);
+        });
+
+        bookDetails.style.display = 'block';
+      } catch (error) {
+        statusMessage.textContent = error.message;
+      }
+    }
+  </script>
+</body>
+</html>
